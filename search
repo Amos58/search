@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# 解析命令行参数
+keyword="$1"
+dir="."
+
+# 检查是否有-file选项
+for ((i=2; i<=$#; i++)); do
+    if [ "${!i}" = "-file" ]; then
+        # 获取-file后面的目录参数
+        next=$((i+1))
+        if [ $next -le $# ]; then
+            dir="${!next}"
+        fi
+        break
+    fi
+done
+
+# 执行grep命令
+grep -rn --color "$keyword" "$dir"
